@@ -35,7 +35,7 @@ function ProjectDetail() {
           transition={{ duration: 0.6 }}
           src={project.image}
           alt={project.name}
-          className="w-full h-[420px] object-cover rounded-3xl shadow-xl border border-slate-200"
+          className="w-full h-105  object-cover rounded-3xl shadow-xl border border-slate-200"
         />
 
         {/* Card */}

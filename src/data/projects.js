@@ -13,7 +13,7 @@ const projects = [
       "Movie details page",
       "Watchlist feature",
     ],
-    github: "https://github.com/meet18p-ptl/MovieHub",
+    github: "https://github.com/meetptl-18/MovieHub",
     live: "https://movie-hub-ajr2.vercel.app/",
   },
   {
@@ -28,7 +28,7 @@ const projects = [
       "Status tracking",
       "Dashboard analytics",
     ],
-    github: "https://github.com/meet18p-ptl/employee-task-management-system",
+    github: "https://github.com/meetptl-18/employee-task-management-system",
     live: "https://employee-task-management-system-pi.vercel.app/",
   },
 ];
