@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams } from "react-router-dom";
-import projects from "../data/projects";
 import { motion } from "framer-motion";
+import projects from "../data/projects";
 
 function ProjectDetail() {
   const { id } = useParams();
@@ -10,88 +10,126 @@ function ProjectDetail() {
 
   if (!project) {
     return (
-      <h2 className="text-white text-center mt-20">
-        Project Not Found
-      </h2>
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <h2 className="text-3xl font-bold text-slate-700">
+          Project Not Found
+        </h2>
+      </div>
     );
   }
 
   return (
     <motion.section
-      className="min-h-screen bg-gray-950 text-white px-6 py-20"
+      className="min-h-screen bg-slate-50 py-20 px-6"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
     >
-      <div className="max-w-4xl mx-auto">
+      <div className="max-w-5xl mx-auto">
+
+        {/* Image */}
+
         <motion.img
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           src={project.image}
           alt={project.name}
-          className="w-full h-80 object-cover rounded-xl mb-6 border border-gray-800 shadow-lg"
+          className="w-full h-[420px] object-cover rounded-3xl shadow-xl border border-slate-200"
         />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-3xl md:text-4xl font-bold mb-3 text-blue-400"
-        >
-          {project.name}
-        </motion.h1>
+        {/* Card */}
 
-        <p className="text-gray-300 mb-6">
-          {project.desc}
-        </p>
+        <div className="bg-white rounded-3xl shadow-xl border border-slate-200 mt-10 p-10">
 
-        <h3 className="text-xl font-semibold mb-3">
-          Features
-        </h3>
+          <motion.h1
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.2 }}
+            className="text-4xl font-bold text-slate-900 mb-5"
+          >
+            {project.name}
+          </motion.h1>
 
-        <ul className="list-disc pl-5 text-gray-300 mb-6 space-y-2">
-          {project.features.map((f, i) => (
-            <motion.li
-              key={i}
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: i * 0.1 }}
-            >
-              {f}
-            </motion.li>
-          ))}
-        </ul>
-
-        <div className="bg-gray-900 border border-gray-800 rounded-lg p-4 mb-6">
-          <h4 className="font-semibold text-blue-400 mb-2">
-            Tech Stack
-          </h4>
-
-          <p className="text-gray-300">
-            {project.tech}
+          <p className="text-lg leading-8 text-slate-600 mb-10">
+            {project.desc}
           </p>
+
+          {/* Tech Stack */}
+
+          <div className="mb-10">
+
+            <h2 className="text-2xl font-semibold text-slate-900 mb-4">
+              Tech Stack
+            </h2>
+
+            <div className="bg-slate-100 rounded-2xl p-5 border border-slate-200">
+              <p className="text-slate-700">
+                {project.tech}
+              </p>
+            </div>
+
+          </div>
+
+          {/* Features */}
+
+          <div className="mb-10">
+
+            <h2 className="text-2xl font-semibold text-slate-900 mb-4">
+              Features
+            </h2>
+
+            <ul className="space-y-3">
+
+              {project.features.map((feature, index) => (
+
+                <motion.li
+                  key={index}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{
+                    delay: index * 0.1,
+                  }}
+                  className="flex items-start gap-3 text-slate-700"
+                >
+                  <span className="text-blue-600 text-xl">✓</span>
+
+                  <span>{feature}</span>
+
+                </motion.li>
+
+              ))}
+
+            </ul>
+
+          </div>
+
+          {/* Buttons */}
+
+          <div className="flex flex-wrap gap-4">
+
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noreferrer"
+              className="px-7 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 font-medium transition"
+            >
+              View Source Code
+            </a>
+
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noreferrer"
+              className="px-7 py-3 rounded-xl bg-blue-600 text-white shadow-lg hover:bg-blue-700 hover:-translate-y-1 transition-all"
+            >
+              Live Demo
+            </a>
+
+          </div>
+
         </div>
 
-        <div className="flex gap-4 flex-wrap">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            className="px-5 py-2 bg-gray-800 text-white rounded-lg border border-gray-700 hover:border-blue-400 hover:bg-gray-700 transition-all duration-300"
-          >
-            Code
-          </a>
-
-          <a
-            href={project.live}
-            target="_blank"
-            rel="noreferrer"
-            className="px-5 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 hover:scale-105 transition-all duration-300"
-          >
-            Live Demo
-          </a>
-        </div>
       </div>
     </motion.section>
   );

@@ -7,21 +7,26 @@ function Projects() {
   return (
     <section
       id="projects"
-      className="min-h-screen flex items-center justify-center px-6 py-20"
+      className="py-28 px-6 bg-white"
     >
-      <div className="w-full max-w-6xl">
+      <div className="max-w-7xl mx-auto">
+
         <motion.h2
           initial={{ opacity: 0, y: -30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-3xl md:text-4xl font-bold text-blue-400 text-center mb-10"
+          className="text-4xl font-bold text-center text-slate-900"
         >
-          My Projects
+          Featured Projects
         </motion.h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="w-24 h-1 bg-blue-600 rounded-full mx-auto mt-4 mb-16"></div>
+
+        <div className="grid md:grid-cols-2 gap-10">
+
           {projects.map((project, index) => (
+
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 50 }}
@@ -29,68 +34,85 @@ function Projects() {
               viewport={{ once: true }}
               transition={{
                 duration: 0.6,
-                delay: index * 0.2,
+                delay: index * 0.15,
               }}
               whileHover={{
                 y: -10,
               }}
-              className="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-blue-400 hover:shadow-xl transition-all duration-300"
+              className="bg-white rounded-3xl overflow-hidden border border-slate-200 shadow-lg hover:shadow-2xl transition-all duration-300"
             >
-              {/* Image */}
+
+              {/* Project Image */}
+
               <div className="overflow-hidden">
+
                 <motion.img
-                  whileHover={{ scale: 1.08 }}
-                  transition={{ duration: 0.3 }}
+                  whileHover={{
+                    scale: 1.08,
+                  }}
+                  transition={{
+                    duration: 0.4,
+                  }}
                   src={project.image}
                   alt={project.name}
-                  className="w-full h-48 object-cover"
+                  className="w-full h-60 object-cover"
                 />
+
               </div>
 
               {/* Content */}
-              <div className="p-5">
-                <h3 className="text-xl font-bold text-white mb-2">
+
+              <div className="p-8">
+
+                <h3 className="text-2xl font-bold text-slate-900 mb-3">
                   {project.name}
                 </h3>
 
-                <p className="text-sm text-gray-400 mb-2">
+                <p className="text-blue-600 font-medium mb-3">
                   {project.tech}
                 </p>
 
-                <p className="text-gray-300 mb-4">
+                <p className="text-slate-600 leading-7 mb-8">
                   {project.desc}
                 </p>
 
-                <div className="flex gap-3 mb-4">
+                <div className="flex gap-4 flex-wrap mb-6">
+
                   <a
                     href={project.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-5 py-2 bg-gray-800 text-white rounded-lg border border-gray-700 hover:border-blue-400 hover:bg-gray-700 transition-all duration-300"
+                    className="px-6 py-3 rounded-xl border border-slate-300 bg-white font-medium hover:bg-slate-100 transition"
                   >
-                    Code
+                    View Code
                   </a>
 
                   <a
                     href={project.live}
                     target="_blank"
                     rel="noreferrer"
-                    className="px-5 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 hover:scale-105 transition-all duration-300" 
+                    className="px-6 py-3 rounded-xl bg-blue-600 text-white font-medium shadow-lg hover:bg-blue-700 hover:-translate-y-1 transition-all"
                   >
-                    Live
+                    Live Demo
                   </a>
+
                 </div>
 
                 <Link
                   to={`/project/${project.id}`}
-                 className="text-blue-400 font-medium hover:text-blue-300 transition"
+                  className="inline-flex items-center font-semibold text-blue-600 hover:text-blue-700 transition"
                 >
-                  View Details →
+                  Explore Project →
                 </Link>
+
               </div>
+
             </motion.div>
+
           ))}
+
         </div>
+
       </div>
     </section>
   );

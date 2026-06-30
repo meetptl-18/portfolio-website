@@ -8,6 +8,7 @@ import Projects from "./components/Projects";
 import Contact from "./components/Contact";
 import ProjectDetail from "./components/ProjectDetail";
 import Footer from "./components/Footer";
+
 function HomePage() {
   return (
     <>
@@ -39,15 +40,12 @@ function HomePage() {
 function App() {
   return (
     <BrowserRouter>
-      <div className="bg-gray-950 text-white">
+      <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors duration-300">
         <Navbar />
 
         <div className="pt-20">
           <Routes>
-            {/* Main scroll page */}
             <Route path="/" element={<HomePage />} />
-
-            {/* Project detail page */}
             <Route path="/project/:id" element={<ProjectDetail />} />
           </Routes>
         </div>
